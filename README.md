@@ -49,13 +49,12 @@ Covers end-to-end authentication flow, dynamic token chaining (`{{token}}`), and
 | **Add Product to Cart with Invalid User ID** | `POST /carts/add` | Negative | `404 Not Found` |
 
 ### 2. REST Assured Regression Suite (`rest-assured-demo/`)
+Validates product endpoints (`ProductApiRegressionTest.java`) using **REST Assured**, **JUnit 5** (`@BeforeAll`, `@Test`, `@DisplayName`), and **Hamcrest** matchers:
 
-Validates core product endpoints (`ProductApiRegressionTest.java`) across multiple quality dimensions:
-
-* **HTTP Status Codes:** Verifies expected responses (`200 OK`, `404 Not Found`).
-* **JSON Body & Schema Structure:** Asserts product fields, data types, and list sizes using Hamcrest matchers.
-* **Response Headers:** Checks `Content-Type` (`application/json`).
-* **Performance / SLA:** Validates API response times stay within acceptable thresholds.
+| Test Case | Method & Endpoint | Assertions Covered |
+| :--- | :--- | :--- |
+| **Get Product by ID** | `GET /products/1` | Status `200`, `id == 1`, `title` non-empty, `category == "beauty"`, header `Content-Type` includes `application/json`, response time less than `2000 ms` |
+| **Add Product** | `POST /products/add` | Status `201`, `title == "Test Product"`, `description` contains `"regression"`, `price == 123`, `id > 0`, response time less than `3000 ms` |
 
 ---
 
